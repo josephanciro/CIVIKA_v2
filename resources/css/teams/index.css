@@ -1,0 +1,21 @@
+@import '../workspace.css';
+
+.role-form {
+    margin: 0;
+}
+
+.role-form select {
+    min-height: 34px;
+    padding: 6px 9px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--primary);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.role-form select:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+}

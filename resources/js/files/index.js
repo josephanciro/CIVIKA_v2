@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',()=>{const input=document.getElementById('fileSearch');const table=document.getElementById('filesTable');if(!input||!table)return;input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();table.querySelectorAll('tbody tr').forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(q));});});

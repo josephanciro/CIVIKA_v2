@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+
+@source '../../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../../storage/framework/views/*.php';
+@source '../../**/*.blade.php';
+@source '../../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Global foundation shared by every authenticated application page. */
+:root {
+    --primary: #123F3A;
+    --primary-hover: #1D4D48;
+    --accent: #D7F56B;
+    --lime: var(--accent);
+    --dark: #0D302D;
+    --background: #F5F4EE;
+    --white: #FFFFFF;
+    --secondary: #71817E;
+    --muted: #8A9693;
+    --border: #E0E1DA;
+    --light-green: #EEF3DC;
+    --motion: cubic-bezier(.22, 1, .36, 1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    display: flex;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--primary);
+    background: var(--background);
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+a {
+    color: inherit;
+}
+
+/* Shared motion primitives used by pages and navigation. */
+@keyframes pageFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes contentFadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes overlayFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes progressFadeIn {
+    from { opacity: 0; transform: scaleX(.7); }
+    to { opacity: 1; transform: scaleX(1); }
+}
+
+/* Shared content column; page styles can refine its responsive spacing. */
+.main {
+    min-width: 0;
+    flex: 1;
+    padding: 35px 45px;
+    overflow-x: hidden;
+    animation: pageFadeIn .65s ease-out both;
+}
+
+@media (max-width: 1000px) {
+    .main { padding: 30px; }
+}
+
+@media (max-width: 768px) {
+    body { display: block; }
+}

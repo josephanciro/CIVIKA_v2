@@ -1,0 +1,202 @@
+/* Timeline content follows the shared application layout. */
+.timeline-page {
+    width: 100%;
+    max-width: 1500px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 0;
+}
+.timeline-page, .timeline-page * { box-sizing: border-box; }
+.timeline-page a { text-decoration: none; color: inherit; }
+
+        /* TIMELINE PAGE */
+
+        .timeline-header { margin-bottom: 30px; }
+
+        .timeline-page .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 25px;
+            color: var(--secondary);
+            font-size: 13px;
+            transition: color 0.2s ease;
+        }
+
+        .timeline-page .back-link:hover {
+            color: var(--primary);
+        }
+
+        .timeline-header h1 {
+            margin: 0 0 9px;
+            color: var(--primary);
+            font-size: 29px;
+            font-weight: 500;
+        }
+
+        .timeline-header p {
+            color: var(--secondary);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* TIMELINE CARD */
+        .timeline-card {
+            width: 100%;
+            min-width: 0;
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--white);
+            box-shadow: 0 4px 15px rgba(18, 63, 58, 0.035);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 34px;
+        }
+
+        /* VERTICAL TIMELINE LINE */
+        .timeline::before {
+            position: absolute;
+            top: 8px;
+            bottom: 20px;
+            left: 7px;
+            width: 2px;
+            background: var(--border);
+            content: "";
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 0 0 36px 20px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        /* TIMELINE DOTS */
+        .timeline-dot {
+            position: absolute;
+            top: 2px;
+            left: -34px;
+            z-index: 1;
+            width: 16px;
+            height: 16px;
+            border: 3px solid #C8D0CB;
+            border-radius: 50%;
+            background: var(--white);
+        }
+
+        .timeline-item.completed .timeline-dot {
+            border-color: var(--primary);
+            background: var(--accent);
+        }
+
+        .timeline-item.current .timeline-dot {
+            border: 4px solid var(--accent);
+            background: var(--primary);
+            box-shadow: 0 0 0 4px var(--light-green);
+        }
+
+        /* TIMELINE CONTENT */
+        .timeline-date {
+            margin-bottom: 10px;
+            color: var(--secondary);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .timeline-item h2 {
+            margin-bottom: 10px;
+            color: var(--primary);
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .timeline-item p {
+            max-width: 700px;
+            margin-bottom: 15px;
+            color: var(--secondary);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* STATUS LABELS */
+        .timeline-status {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 10px;
+            border-radius: 5px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .completed-status {
+            background: var(--light-green);
+            color: #365A27;
+        }
+
+        .current-status {
+            background: var(--primary);
+            color: var(--accent);
+        }
+
+        .upcoming-status {
+            background: #F0F1EC;
+            color: var(--secondary);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            body {
+                display: block;
+            }
+
+            .timeline-page { padding: 0; }
+
+            .timeline-header h1 {
+                font-size: 25px;
+            }
+
+            .timeline-card {
+                padding: 25px 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .timeline-page { padding: 0; }
+
+            .timeline-header h1 {
+                font-size: 23px;
+            }
+
+            .timeline-card {
+                padding: 24px 13px;
+            }
+
+            .timeline {
+                padding-left: 29px;
+            }
+
+            .timeline-dot {
+                left: -29px;
+            }
+
+            .timeline-item {
+                padding-bottom: 30px;
+                padding-left: 15px;
+            }
+
+            .timeline-item h2 {
+                font-size: 15px;
+            }
+
+            .timeline-item p {
+                font-size: 12px;
+            }
+        }

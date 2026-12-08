@@ -1,0 +1,299 @@
+a {
+            color: inherit;
+            text-decoration: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* SIDEBAR */
+
+        /* COLLAPSED DESKTOP SIDEBAR */
+
+        /* MOBILE SIDEBAR CONTROLS */
+
+        /* MAIN CONTENT */
+        .main {
+            min-width: 0;
+            min-height: 100vh;
+            flex: 1;
+            margin-left: 0;
+        }
+
+        /* TOPBAR */
+
+        /* PROJECT DETAILS PAGE */
+        .project-details-page {
+            width: 100%;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 32px 35px 45px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 26px;
+            color: #71817E;
+            font-size: 13px;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #123F3A;
+        }
+
+        .project-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .project-header h1 {
+            margin-bottom: 9px;
+            color: #123F3A;
+            font-size: 29px;
+            font-weight: 500;
+        }
+
+        .project-header p {
+            color: #71817E;
+            font-size: 14px;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 13px;
+            border-radius: 6px;
+            color: #123F3A;
+            background: #EEF3DC;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .status::before {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #8BAA25;
+            content: "";
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+            align-items: start;
+            gap: 22px;
+        }
+
+        .details-card {
+            padding: 25px;
+            border: 1px solid #E0E1DA;
+            border-radius: 12px;
+            background: #FFFFFF;
+            box-shadow: 0 4px 15px rgba(18, 63, 58, 0.035);
+        }
+
+        .details-card h2 {
+            margin-bottom: 22px;
+            color: #123F3A;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .description {
+            color: #71817E;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* PROJECT PROGRESS */
+        .progress-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 13px;
+        }
+
+        .progress-info span {
+            color: #71817E;
+            font-size: 13px;
+        }
+
+        .progress-info strong {
+            color: #123F3A;
+            font-size: 16px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 9px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #E9ECE4;
+        }
+
+        .progress {
+            width: 72%;
+            height: 100%;
+            border-radius: 20px;
+            background: #D7F56B;
+        }
+
+        /* ACTION BUTTONS */
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            display: inline-flex;
+            min-height: 42px;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 17px;
+            border: 1px solid transparent;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            transition:
+                background 0.25s ease,
+                color 0.25s ease,
+                border-color 0.25s ease;
+        }
+
+        .primary-btn {
+            border-color: #123F3A;
+            color: #FFFFFF;
+            background: #123F3A;
+        }
+
+        .primary-btn:hover {
+            background: #0D302D;
+        }
+
+        .secondary-btn {
+            border-color: #E0E1DA;
+            color: #123F3A;
+            background: #FFFFFF;
+        }
+
+        .secondary-btn:hover {
+            border-color: #D7F56B;
+            background: #EEF3DC;
+        }
+
+        /* PROJECT INFORMATION */
+        .info-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 16px 0;
+            border-bottom: 1px solid #E9EBE5;
+        }
+
+        .info-item:first-child {
+            padding-top: 0;
+        }
+
+        .info-item:last-child {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #8A9693;
+            font-size: 11px;
+        }
+
+        .info-value {
+            overflow-wrap: anywhere;
+            color: #123F3A;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* TABLET */
+        @media (max-width: 1000px) {
+            .project-details-page {
+                padding: 28px 25px 40px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            body {
+                display: block;
+            }
+
+            .main {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            .project-details-page {
+                padding: 25px 16px 35px;
+            }
+
+            .project-header {
+                align-items: flex-start;
+            }
+
+            .project-header h1 {
+                font-size: 24px;
+            }
+
+            .details-card {
+                padding: 20px;
+            }
+        }
+
+        /* SMALL MOBILE */
+        @media (max-width: 480px) {
+
+            .project-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .project-header h1 {
+                font-size: 22px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .primary-btn,
+            .secondary-btn {
+                width: 100%;
+            }
+        }
+
+        /* REDUCED MOTION */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }

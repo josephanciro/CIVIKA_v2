@@ -1,0 +1,96 @@
+<?php
+
+namespace App\Models;
+
+// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+
+class User extends Authenticatable
+{
+    /** @use HasFactory<UserFactory> */
+    use HasFactory, Notifiable;
+
+    public const ROLE_ADMIN = 'admin';
+    public const ROLE_PROJECT_MANAGER = 'project_manager';
+    public const ROLE_USER = 'user';
+    public const ROLE_APPROVER = 'approver';
+
+    public const ROLES = [
+        self::ROLE_ADMIN,
+        self::ROLE_PROJECT_MANAGER,
+        self::ROLE_USER,
+        self::ROLE_APPROVER,
+    ];
+
+    public const ROLE_LABELS = [
+        self::ROLE_ADMIN => 'Administrator',
+        self::ROLE_PROJECT_MANAGER => 'Project Manager',
+        self::ROLE_USER => 'User',
+        self::ROLE_APPROVER => 'Approver',
+    ];
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var list<string>
+     */
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+        'role'
+    ];
+    public function projects(){
+        return $this -> hasMany(Project::class);
+    }
+    public function tasks(){
+        return $this -> hasMany(Task::class, 'assigned_to');
+    }
+
+    /** Role used everywhere; an empty or old/unknown role counts as "user". */
+    public function getRoleKeyAttribute(): string
+    {
+        return in_array($this->role, self::ROLES, true) ? $this->role : self::ROLE_USER;
+    }
+
+    public function getRoleLabelAttribute(): string
+    {
+        return self::ROLE_LABELS[$this->role_key];
+    }
+
+    public function hasRole(string ...$roles): bool
+    {
+        return in_array($this->role_key, $roles, true);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->hasRole(self::ROLE_ADMIN);
+    }
+
+    /**
+     * The attributes that should be hidden for serialization.
+     *
+     * @var list<string>
+     */
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
+        ];
+    }
+}

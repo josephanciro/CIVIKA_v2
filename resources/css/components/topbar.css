@@ -1,0 +1,80 @@
+/* Shared topbar component; kept separate from global and sidebar styling. */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 45px;
+}
+
+.page-title {
+    color: #708D87;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.notification {
+    display: flex;
+    width: 35px;
+    height: 35px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #D9DDD6;
+    border-radius: 7px;
+    color: var(--primary);
+    background: var(--white);
+    font-size: 15px;
+    cursor: pointer;
+    transition: background .25s ease, border-color .25s ease, transform .25s ease;
+}
+
+.notification:hover {
+    border-color: var(--primary);
+    background: var(--light-green);
+    transform: translateY(-2px);
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.avatar {
+    display: flex;
+    width: 34px;
+    height: 34px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--accent);
+    background: var(--primary);
+    font-weight: 700;
+}
+
+@media (max-width: 500px) {
+    .topbar {
+        gap: 8px;
+        padding-left: 60px;
+    }
+
+    .page-title {
+        max-width: 110px;
+        font-size: 9px;
+        line-height: 1.5;
+        letter-spacing: 1px;
+    }
+
+    .user-area { gap: 9px; }
+    .notification { width: 33px; height: 33px; }
+    .avatar { width: 32px; height: 32px; }
+}
