@@ -142,10 +142,12 @@
                         </a>
                         @endif
 
+                        @if (! auth()->user()->hasRole('approver'))
                         <a href="{{ route('projects.tasks.index', $project) }}" class="secondary-btn">
                             <i class="fa-solid fa-list-check" aria-hidden="true"></i>
                             View Tasks ({{ $project->tasks()->count() }})
                         </a>
+                        @endif
 
                         
                         <a href="{{ route('projects.phases.index', $project) }}" class="secondary-btn">
@@ -154,6 +156,12 @@
                         </a>
 
                         
+                        <a href="{{ route('projects.team.index', $project) }}" class="secondary-btn">
+                            <i class="fa-solid fa-user-group" aria-hidden="true"></i>
+                            Team ({{ $project->members()->count() + 1 }})
+                        </a>
+
+
                         <a href="{{ route('projects.timeline', $project) }}"
                            class="secondary-btn">
                             <i class="fa-regular fa-calendar"

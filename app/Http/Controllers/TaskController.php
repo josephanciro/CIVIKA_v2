@@ -20,7 +20,7 @@ class TaskController extends Controller
 
     public function index(Project $project)
     {
-        $this->ensureProjectAccess($project);
+        $this->ensureCanView($project);
         $tasks = $project->tasks()->with(['user', 'phase'])->latest()->get();
 
         return view('tasks.index', compact('project', 'tasks'));
@@ -28,7 +28,7 @@ class TaskController extends Controller
 
     public function create(Project $project)
     {
-        $this->ensureProjectAccess($project);
+        $this->ensureCanManage($project);
         $users = User::orderBy('name')->get();
         $phases = $project->phases;
 
@@ -37,7 +37,7 @@ class TaskController extends Controller
 
     public function createAll()
     {
-        $projects = auth()->user()->projects()->orderBy('name')->get();
+        $projects = auth()->user()->visibleProjects()->orderBy('name')->get();
         $users = User::orderBy('name')->get();
         $phases = Phase::whereIn('project_id', $projects->pluck('id'))->orderBy('sort_order')->orderBy('id')->get();
 
@@ -46,12 +46,13 @@ class TaskController extends Controller
 
     public function store(Project $project, TaskRequest $request)
     {
-        $this->ensureProjectAccess($project);
+        $this->ensureCanManage($project);
         $validated = $request->validated();
         unset($validated['project_id']);
         $this->checkPhase($project, $validated);
         $validated['completed_at'] = $validated['status'] === 'completed' ? now() : null;
         $project->tasks()->create($validated);
+        $this->addAssigneeToTeam($project, $validated['assigned_to'] ?? null);
 
         return redirect()->route('projects.tasks.index', $project)->with('success', 'Task created successfully.');
     }
@@ -59,11 +60,13 @@ class TaskController extends Controller
     public function storeAll(TaskRequest $request)
     {
         $validated = $request->validated();
-        $project = auth()->user()->projects()->findOrFail($validated['project_id']);
+        $project = auth()->user()->visibleProjects()->findOrFail($validated['project_id']);
+        $this->ensureCanManage($project);
         unset($validated['project_id']);
         $this->checkPhase($project, $validated);
         $validated['completed_at'] = $validated['status'] === 'completed' ? now() : null;
         $project->tasks()->create($validated);
+        $this->addAssigneeToTeam($project, $validated['assigned_to'] ?? null);
 
         return redirect()->route('tasks.allTasks')->with('success', 'Task created successfully.');
     }
@@ -94,6 +97,7 @@ class TaskController extends Controller
             ? ($task->completed_at ?? now())
             : null;
         $task->update($validated);
+        $this->addAssigneeToTeam($project, $validated['assigned_to'] ?? null);
 
         return redirect()->route('projects.tasks.index', $project)->with('success', 'Task updated successfully.');
     }
@@ -108,20 +112,25 @@ class TaskController extends Controller
 
     public function destroyAll(Task $task)
     {
-        abort_unless((int) $task->assigned_to === (int) auth()->id() || (int) $task->project?->user_id === (int) auth()->id(), 403);
+        abort_unless($task->project && auth()->user()->canManageProject($task->project), 403);
         $task->delete();
 
         return redirect()->route('tasks.allTasks')->with('success', 'Task deleted successfully.');
     }
 
-    private function ensureProjectAccess(Project $project): void
+    private function ensureCanView(Project $project): void
     {
-        abort_unless((int) $project->user_id === (int) auth()->id(), 403);
+        abort_unless(auth()->user()->canAccessProject($project), 403);
+    }
+
+    private function ensureCanManage(Project $project): void
+    {
+        abort_unless(auth()->user()->canManageProject($project), 403);
     }
 
     private function ensureTaskAccess(Project $project, Task $task): void
     {
-        $this->ensureProjectAccess($project);
+        $this->ensureCanManage($project);
         abort_unless((int) $task->project_id === (int) $project->id, 404);
     }
 
@@ -133,6 +142,14 @@ class TaskController extends Controller
             throw ValidationException::withMessages([
                 'phase_id' => 'The selected phase does not belong to this project.',
             ]);
+        }
+    }
+
+    /** Whoever gets a task becomes part of the project team. */
+    private function addAssigneeToTeam(Project $project, $assigneeId): void
+    {
+        if ($assigneeId && (int) $assigneeId !== (int) $project->user_id) {
+            $project->members()->syncWithoutDetaching([(int) $assigneeId]);
         }
     }
 }

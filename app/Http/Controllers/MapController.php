@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Project;
-
 class MapController extends Controller
 {
     public function index()
     {
-        $projects = Project::whereNotNull('latitude')
+        $projects = auth()->user()->visibleProjects()
+            ->whereNotNull('latitude')
             ->whereNotNull('longitude')
             ->get();
 

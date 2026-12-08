@@ -8,7 +8,7 @@ class DashboardController extends Controller
     {
         $user = auth()->user();
 
-        $projects = $user->projects()->withCount('tasks')->latest()->get();
+        $projects = $user->visibleProjects()->withCount('tasks')->latest()->get();
         $tasks = $user->tasks()->with('project')->latest()->take(5)->get();
 
         return view('dashboard.index', compact('projects', 'tasks'));

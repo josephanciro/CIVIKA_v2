@@ -50,8 +50,13 @@
 
                         <td><span class="status status-progress">{{ ['planned' => 'To Do', 'pending' => 'In Progress', 'completed' => 'Completed'][$task->status] ?? $task->status }}</span></td>
                         <td>{{ $task->start_date ?: '—' }}</td><td>{{ $task->due_date ?: '—' }}</td>
-                        <td><div class="action-buttons">
+                        <td>
+                            <div class="action-buttons">
+                                
+                            @if (auth()->user()->canManageProject($project))
                             <a class="action-button" href="{{ route('projects.tasks.edit', [$project, $task]) }}" aria-label="Edit task"><i class="fa-solid fa-pen"></i></a>
+                            @endif
+
                             @if (auth()->user()->hasRole('admin', 'project_manager'))
                             <form action="{{ route('projects.tasks.destroy', [$project, $task]) }}" method="POST" onsubmit="return confirm('Delete this task?')">@csrf @method('DELETE')<button class="action-button delete" type="submit" aria-label="Delete task"><i class="fa-solid fa-trash"></i></button></form>
                             @endif

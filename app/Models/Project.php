@@ -30,4 +30,8 @@ class Project extends Model
     public function phases(){
         return $this -> hasMany(Phase::class)->orderBy('sort_order')->orderBy('id');
     }
+    /** People assigned to this project (the creator is the owner, not listed here). */
+    public function members(){
+        return $this -> belongsToMany(User::class)->withTimestamps();
+    }
 }

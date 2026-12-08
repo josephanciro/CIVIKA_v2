@@ -50,7 +50,11 @@
                         <td>{{ $task->due_date ?: '—' }}</td>
                         <td><div class="action-buttons">
                             @if ($task->project)
-                                <a class="action-button" href="{{ route('projects.tasks.edit', [$task->project, $task]) }}" aria-label="Edit task"><i class="fa-solid fa-pen"></i></a>
+
+                                @if (auth()->user()->canManageProject($project))
+                                <a class="action-button" href="{{ route('projects.tasks.edit', [$project, $task]) }}" aria-label="Edit task"><i class="fa-solid fa-pen"></i></a>
+                                @endif
+                                
                             @endif
                             @if (auth()->user()->hasRole('admin', 'project_manager'))
                             <form action="{{ route('tasks.destroy', $task) }}" method="POST" onsubmit="return confirm('Delete this task?')">@csrf @method('DELETE')<button class="action-button delete" type="submit" aria-label="Delete task"><i class="fa-solid fa-trash"></i></button></form>

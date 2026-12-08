@@ -56,6 +56,38 @@ class User extends Authenticatable
         return in_array($this->role, self::ROLES, true) ? $this->role : self::ROLE_USER;
     }
 
+
+        /** Projects this person is allowed to see. */
+    public function visibleProjects()
+    {
+        if ($this->isAdmin()) {
+            return Project::query();
+        }
+
+        return Project::where(function ($query) {
+            $query->where('user_id', $this->id)
+                ->orWhereHas('members', fn ($member) => $member->where('users.id', $this->id));
+        });
+    }
+
+    public function canAccessProject(Project $project): bool
+    {
+        return $this->isAdmin()
+            || (int) $project->user_id === (int) $this->id
+            || $project->members()->where('users.id', $this->id)->exists();
+    }
+
+    /** Admin, the creator, or an assigned project manager. */
+    public function canManageProject(Project $project): bool
+    {
+        if ($this->isAdmin() || (int) $project->user_id === (int) $this->id) {
+            return true;
+        }
+
+        return $this->hasRole(self::ROLE_PROJECT_MANAGER)
+            && $project->members()->where('users.id', $this->id)->exists();
+    }
+
     public function getRoleLabelAttribute(): string
     {
         return self::ROLE_LABELS[$this->role_key];

@@ -13,7 +13,7 @@ class ProjectController extends Controller
      */
     public function index()
     {
-        $project = auth()->user()?->projects; 
+        $project = auth()->user()->visibleProjects()->orderBy('id')->get();
         return view('projects.index', [
             'projects' => $project
         ]);
@@ -36,6 +36,7 @@ class ProjectController extends Controller
     
     public function show(Project $project)
     {
+        $this->ensureCanView($project);
         return view('projects.show', [
             'project' => $project
         ]);
@@ -43,6 +44,7 @@ class ProjectController extends Controller
 
     public function edit(Project $project)
     {   
+        $this->ensureCanManage($project);
         return view('projects.edit', [
             'project' => $project
         ]);
@@ -50,6 +52,7 @@ class ProjectController extends Controller
 
     public function update(ProjectRequest $request, Project $project)
     {
+        $this->ensureCanManage($project);
         $validated = $request->validated();
         $project -> update($validated);
         return redirect()->route('projects.index');
@@ -57,18 +60,31 @@ class ProjectController extends Controller
 
     public function confirmDelete(Project $project)
     {
+        $this->ensureCanManage($project);
         return view('projects.delete', ['project' => $project]);
     }
 
     public function destroy(Project $project)
     {
+        $this->ensureCanManage($project);
         $project -> delete();
         return redirect()->route('projects.index');
     }
     
     public function timeline(Project $project){
+        $this->ensureCanView($project);
         return view('projects.timeline', [
             'project' => $project
         ]);
+    }
+
+    private function ensureCanView(Project $project): void
+    {
+        abort_unless(auth()->user()->canAccessProject($project), 403);
+    }
+
+    private function ensureCanManage(Project $project): void
+    {
+        abort_unless(auth()->user()->canManageProject($project), 403);
     }
 }

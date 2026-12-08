@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ProjectTeamController;
 use App\Http\Controllers\PhaseController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\DashboardController;
@@ -61,6 +62,18 @@ Route::middleware('auth')->group(function () {
     Route::resource('projects', ProjectController::class)->scoped()->only(['index', 'show']);
     Route::get('/projects.timeline/{project}', [ProjectController::class, 'timeline'])->name('projects.timeline');
     
+
+        // Project team: only admin and project manager can add and remove people
+    Route::middleware('role:admin,project_manager')->group(function () {
+        Route::post('/projects/{project}/team', [ProjectTeamController::class, 'store'])->name('projects.team.store');
+        Route::delete('/projects/{project}/team/{user}', [ProjectTeamController::class, 'destroy'])->name('projects.team.destroy');
+    });
+
+    // Project team: everyone with access to the project can view it
+    Route::get('/projects/{project}/team', [ProjectTeamController::class, 'index'])->name('projects.team.index');
+
+
+
 
         // Phases: only admin and project manager can add, edit and delete
     Route::middleware('role:admin,project_manager')->group(function () {

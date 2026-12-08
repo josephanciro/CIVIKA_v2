@@ -10,7 +10,7 @@ class PhaseController extends Controller
 {
     public function index(Project $project)
     {
-        $this->ensureProjectAccess($project);
+        $this->ensureCanView($project);
 
         $phases = $project->phases()->with('tasks.user')->get();
         $unassignedTasks = $project->tasks()->whereNull('phase_id')->with('user')->get();
@@ -20,7 +20,7 @@ class PhaseController extends Controller
 
     public function store(Request $request, Project $project)
     {
-        $this->ensureProjectAccess($project);
+        $this->ensureCanManage($project);
 
         $validated = $this->validatePhase($request);
         $validated['sort_order'] = ((int) Phase::where('project_id', $project->id)->max('sort_order')) + 1;
@@ -31,7 +31,7 @@ class PhaseController extends Controller
 
     public function update(Request $request, Project $project, Phase $phase)
     {
-        $this->ensureProjectAccess($project);
+        $this->ensureCanManage($project);
         $this->ensurePhaseBelongs($project, $phase);
 
         $phase->update($this->validatePhase($request));
@@ -41,7 +41,7 @@ class PhaseController extends Controller
 
     public function destroy(Project $project, Phase $phase)
     {
-        $this->ensureProjectAccess($project);
+        $this->ensureCanManage($project);
         $this->ensurePhaseBelongs($project, $phase);
 
         $phase->tasks()->update(['phase_id' => null]); // tasks stay in the project
@@ -60,9 +60,14 @@ class PhaseController extends Controller
         ]);
     }
 
-    private function ensureProjectAccess(Project $project): void
+    private function ensureCanView(Project $project): void
     {
-        abort_unless((int) $project->user_id === (int) auth()->id(), 403);
+        abort_unless(auth()->user()->canAccessProject($project), 403);
+    }
+
+    private function ensureCanManage(Project $project): void
+    {
+        abort_unless(auth()->user()->canManageProject($project), 403);
     }
 
     private function ensurePhaseBelongs(Project $project, Phase $phase): void

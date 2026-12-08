@@ -5,7 +5,7 @@
 @section('content')
 @php
     $statusLabels = ['planned' => 'To Do', 'pending' => 'In Progress', 'completed' => 'Completed'];
-    $canEdit = auth()->user()->hasRole('admin', 'project_manager');
+        $canEdit = auth()->user()->hasRole('admin', 'project_manager') && auth()->user()->canManageProject($project);
     $fmt = fn ($date) => $date ? \Carbon\Carbon::parse($date)->format('M d, Y') : null;
 @endphp
 <div class="workspace-page">
