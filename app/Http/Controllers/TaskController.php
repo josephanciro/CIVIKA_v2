@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\TaskRequest;
+use App\Models\Phase;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\User;
+use Illuminate\Validation\ValidationException;
 
 class TaskController extends Controller
 {
@@ -19,7 +21,7 @@ class TaskController extends Controller
     public function index(Project $project)
     {
         $this->ensureProjectAccess($project);
-        $tasks = $project->tasks()->with('user')->latest()->get();
+        $tasks = $project->tasks()->with(['user', 'phase'])->latest()->get();
 
         return view('tasks.index', compact('project', 'tasks'));
     }
@@ -28,16 +30,18 @@ class TaskController extends Controller
     {
         $this->ensureProjectAccess($project);
         $users = User::orderBy('name')->get();
+        $phases = $project->phases;
 
-        return view('tasks.create', compact('project', 'users'));
+        return view('tasks.create', compact('project', 'users', 'phases'));
     }
 
     public function createAll()
     {
         $projects = auth()->user()->projects()->orderBy('name')->get();
         $users = User::orderBy('name')->get();
+        $phases = Phase::whereIn('project_id', $projects->pluck('id'))->orderBy('sort_order')->orderBy('id')->get();
 
-        return view('tasks.create', ['project' => null, 'projects' => $projects, 'users' => $users]);
+        return view('tasks.create', ['project' => null, 'projects' => $projects, 'users' => $users, 'phases' => $phases]);
     }
 
     public function store(Project $project, TaskRequest $request)
@@ -45,6 +49,7 @@ class TaskController extends Controller
         $this->ensureProjectAccess($project);
         $validated = $request->validated();
         unset($validated['project_id']);
+        $this->checkPhase($project, $validated);
         $validated['completed_at'] = $validated['status'] === 'completed' ? now() : null;
         $project->tasks()->create($validated);
 
@@ -56,6 +61,7 @@ class TaskController extends Controller
         $validated = $request->validated();
         $project = auth()->user()->projects()->findOrFail($validated['project_id']);
         unset($validated['project_id']);
+        $this->checkPhase($project, $validated);
         $validated['completed_at'] = $validated['status'] === 'completed' ? now() : null;
         $project->tasks()->create($validated);
 
@@ -73,8 +79,9 @@ class TaskController extends Controller
     {
         $this->ensureTaskAccess($project, $task);
         $users = User::orderBy('name')->get();
+        $phases = $project->phases;
 
-        return view('tasks.edit', compact('project', 'task', 'users'));
+        return view('tasks.edit', compact('project', 'task', 'users', 'phases'));
     }
 
     public function update(Project $project, TaskRequest $request, Task $task)
@@ -82,6 +89,7 @@ class TaskController extends Controller
         $this->ensureTaskAccess($project, $task);
         $validated = $request->validated();
         unset($validated['project_id']);
+        $this->checkPhase($project, $validated);
         $validated['completed_at'] = $validated['status'] === 'completed'
             ? ($task->completed_at ?? now())
             : null;
@@ -115,5 +123,16 @@ class TaskController extends Controller
     {
         $this->ensureProjectAccess($project);
         abort_unless((int) $task->project_id === (int) $project->id, 404);
+    }
+
+    /** The chosen phase must belong to the same project as the task. */
+    private function checkPhase(Project $project, array $validated): void
+    {
+        if (! empty($validated['phase_id'])
+            && ! Phase::where('id', $validated['phase_id'])->where('project_id', $project->id)->exists()) {
+            throw ValidationException::withMessages([
+                'phase_id' => 'The selected phase does not belong to this project.',
+            ]);
+        }
     }
 }

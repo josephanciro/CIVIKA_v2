@@ -32,7 +32,33 @@
                 <div class="form-grid">
                     <div class="form-group full"><label for="name">Task Name <span>*</span></label><input id="name" name="name" value="{{ old('name') }}" maxlength="255" required></div>
                     <div class="form-group full"><label for="description">Description</label><textarea id="description" name="description" rows="4">{{ old('description') }}</textarea></div>
-                    <div class="form-group"><label for="assigned_to">Assign To</label><select id="assigned_to" name="assigned_to"><option value="">Unassigned</option>@foreach ($users as $user)<option value="{{ $user->id }}" @selected(old('assigned_to') == $user->id)>{{ $user->name }}</option>@endforeach</select></div>
+
+                                        <div class="form-group full">
+                        <label for="phase_id">Phase</label>
+                        <select id="phase_id" name="phase_id">
+                            <option value="">No phase</option>
+                            @if ($project)
+                                @foreach ($phases as $phase)
+                                    <option value="{{ $phase->id }}" @selected((string) old('phase_id', request('phase')) === (string) $phase->id)>{{ $phase->name }}</option>
+                                @endforeach
+                            @else
+                                @foreach (($projects ?? collect()) as $option)
+                                    @php $projectPhases = ($phases ?? collect())->where('project_id', $option->id); @endphp
+                                    @if ($projectPhases->isNotEmpty())
+                                        <optgroup label="{{ $option->name }}">
+                                            @foreach ($projectPhases as $phase)
+                                                <option value="{{ $phase->id }}" @selected((string) old('phase_id', request('phase')) === (string) $phase->id)>{{ $phase->name }}</option>
+                                            @endforeach
+                                        </optgroup>
+                                    @endif
+                                @endforeach
+                            @endif
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assigned_to">Assign To</label><select id="assigned_to" name="assigned_to"><option value="">Unassigned</option>@foreach ($users as $user)<option value="{{ $user->id }}" @selected(old('assigned_to') == $user->id)>{{ $user->name }}</option>@endforeach</select>
+                    </div>
                     <div class="form-group"><label for="status">Status <span>*</span></label><select id="status" name="status" required>@foreach (['planned' => 'To Do', 'pending' => 'In Progress', 'completed' => 'Completed'] as $value => $label)<option value="{{ $value }}" @selected(old('status', 'planned') === $value)>{{ $label }}</option>@endforeach</select></div>
                     <div class="form-group"><label for="start_date">Start Date</label><input type="date" id="start_date" name="start_date" value="{{ old('start_date') }}"></div>
                     <div class="form-group"><label for="due_date">Due Date</label><input type="date" id="due_date" name="due_date" value="{{ old('due_date') }}"></div>

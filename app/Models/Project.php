@@ -27,4 +27,7 @@ class Project extends Model
     public function tasks(){
         return $this -> hasMany(Task::class);
     }
+    public function phases(){
+        return $this -> hasMany(Phase::class)->orderBy('sort_order')->orderBy('id');
+    }
 }

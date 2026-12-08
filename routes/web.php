@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PhaseController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FileController;
@@ -61,6 +62,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/projects.timeline/{project}', [ProjectController::class, 'timeline'])->name('projects.timeline');
     
 
+        // Phases: only admin and project manager can add, edit and delete
+    Route::middleware('role:admin,project_manager')->group(function () {
+        Route::post('/projects/{project}/phases', [PhaseController::class, 'store'])->name('projects.phases.store');
+        Route::put('/projects/{project}/phases/{phase}', [PhaseController::class, 'update'])->name('projects.phases.update');
+        Route::delete('/projects/{project}/phases/{phase}', [PhaseController::class, 'destroy'])->name('projects.phases.destroy');
+    });
+
+    // Phases: everyone with access to the project can view
+    Route::get('/projects/{project}/phases', [PhaseController::class, 'index'])->name('projects.phases.index');
 
 
     // Tasks: only admin and project manager can create or delete

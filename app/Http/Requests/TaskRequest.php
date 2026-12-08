@@ -16,6 +16,7 @@ class TaskRequest extends FormRequest
         return [
             'project_id' => ['sometimes', 'required', 'integer', 'exists:projects,id'],
             'assigned_to' => ['nullable', 'integer', 'exists:users,id'],
+            'phase_id' => ['nullable', 'integer', 'exists:phases,id'],
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'status' => ['required', 'in:planned,pending,completed'],

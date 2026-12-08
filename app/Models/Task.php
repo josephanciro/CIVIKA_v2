@@ -8,6 +8,7 @@ class Task extends Model
 {   
     protected $fillable = [
         'project_id',
+        'phase_id',
         'assigned_to', // user foreign id
         'name',
         'description',
@@ -19,7 +20,10 @@ class Task extends Model
     public function project(){
         return $this -> belongsTo(Project::class);
     }
+    public function phase(){
+        return $this -> belongsTo(Phase::class);
+    }
     public function user(){
-        return $this ->belongsTo(User::class);
+        return $this -> belongsTo(User::class, 'assigned_to');
     }
 }

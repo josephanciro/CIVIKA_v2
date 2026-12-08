@@ -147,6 +147,13 @@
                             View Tasks ({{ $project->tasks()->count() }})
                         </a>
 
+                        
+                        <a href="{{ route('projects.phases.index', $project) }}" class="secondary-btn">
+                            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                            Phases ({{ \App\Models\Phase::where('project_id', $project->id)->count() }})
+                        </a>
+
+                        
                         <a href="{{ route('projects.timeline', $project) }}"
                            class="secondary-btn">
                             <i class="fa-regular fa-calendar"
