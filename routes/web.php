@@ -26,7 +26,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/map', [MapController::class, 'index'])->name('map.index');
 
     Route::get('/teams', [TeamController::class, 'index'])->name('teams.index');
-        Route::patch('/teams/{user}/role', [TeamController::class, 'updateRole'])->middleware('role:admin')->name('teams.role');
+        Route::patch('/teams/{user}/role', [TeamController::class, 'updateRole'])->middleware('role:admin')->name('teams.role');    
+
+            Route::post('/teams', [TeamController::class, 'store'])->middleware('role:admin')->name('teams.store');
 
 
     // Reports: admin, project manager and approver only

@@ -41,6 +41,21 @@ class TeamController extends Controller
         ]);
     }
 
+        public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'min:3', 'max:30'],
+            'email' => ['required', 'email', 'min:3', 'max:30', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:8', 'max:16'],
+            'role' => ['required', Rule::in(User::ROLES)],
+        ]);
+
+        User::create($validated); // the password is hashed automatically
+
+        return redirect()->route('teams.index')
+            ->with('status', 'Account created for ' . $validated['name'] . '.');
+    }
+
     public function updateRole(Request $request, User $user)
     {
         $validated = $request->validate([

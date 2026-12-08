@@ -17,7 +17,11 @@
         <div class="notice">{{ session('status') }}</div>
     @endif
     @if ($errors->any())
-        <div class="notice error">{{ $errors->first() }}</div>
+        <div class="notice error">
+            @foreach ($errors->all() as $error)
+                <div>{{ $error }}</div>
+            @endforeach
+        </div>
     @endif
 
     <section class="stats-grid">
@@ -26,6 +30,29 @@
         <article class="stat-card"><span>Users</span><strong>{{ $counts['user'] }}</strong></article>
         <article class="stat-card"><span>Approvers</span><strong>{{ $counts['approver'] }}</strong></article>
     </section>
+
+        @if (auth()->user()->isAdmin())
+    <section class="workspace-panel">
+        <div class="panel-heading">
+            <div>
+                <h2>Create Account</h2>
+                <p>Add a team member and choose their role. They can log in right away.</p>
+            </div>
+        </div>
+        <form class="toolbar" method="POST" action="{{ route('teams.store') }}" style="margin-bottom: 0;">
+            @csrf
+            <input type="text" name="name" value="{{ old('name') }}" placeholder="Full name" minlength="3" maxlength="30" required aria-label="Full name">
+            <input type="email" name="email" value="{{ old('email') }}" placeholder="Email address" maxlength="30" required aria-label="Email address">
+            <input type="password" name="password" placeholder="Password (8 to 16 characters)" minlength="8" maxlength="16" autocomplete="new-password" required aria-label="Password">
+            <select name="role" required aria-label="Role">
+                @foreach (\App\Models\User::ROLE_LABELS as $value => $label)
+                    <option value="{{ $value }}" @selected(old('role', 'user') === $value)>{{ $label }}</option>
+                @endforeach
+            </select>
+            <button class="primary-button" type="submit"><i class="fa-solid fa-user-plus"></i> Create Account</button>
+        </form>
+    </section>
+    @endif
 
     <section class="workspace-panel">
         <form class="toolbar" method="GET">
