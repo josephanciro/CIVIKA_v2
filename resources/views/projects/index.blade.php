@@ -45,21 +45,57 @@
                 <button type="button" data-filter="completed" aria-pressed="false">
                     Completed
                 </button>
+
+
+                
+                <button type="button" data-filter="hold" aria-pressed="false">
+                    On Hold
+                </button>
+
+                <button type="button" data-filter="cancelled" aria-pressed="false">
+                    Cancelled
+                </button>
+            </div>
+
+                        <!-- SORT -->
+            <div class="project-sort">
+                <label for="projectSort">Sort by</label>
+                <select id="projectSort">
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                    <option value="name-asc">Name (A to Z)</option>
+                    <option value="name-desc">Name (Z to A)</option>
+                    <option value="due-soonest">Due date (soonest)</option>
+                    <option value="due-latest">Due date (latest)</option>
+                    <option value="progress-high">Progress (high to low)</option>
+                    <option value="progress-low">Progress (low to high)</option>
+                </select>
             </div>
 
             <!-- PROJECT LIST -->
             <div class="projects-list" id="projectsList">
 
-                @forelse ($projects as $project)
+                    @forelse ($projects as $project)
 
-                <article class="project-card">
+                                        @php
+                        $statusKey = [
+                            'Planning' => 'planning',
+                            'In Progress' => 'progress',
+                            'On Hold' => 'hold',
+                            'Completed' => 'completed',
+                            'Cancelled' => 'cancelled',
+                        ][$project->status] ?? 'planning';
+                    @endphp
+                    <article class="project-card" data-status="{{ $statusKey }}" data-id="{{ $project->id }}" data-name="{{ $project->name }}" data-due="{{ $project->due_date }}" data-progress="{{ $project->completion_percentage ?? 0 }}">
+
                     <div class="project-card-top">
                         <div>
                             <h2>{{ $project->name }}</h2>
                             <div class="project-type">Bridge Construction</div>
                         </div>
 
-                        <span class="project-status status-progress"> {{ $project->status }} </span>
+                                                <span class="project-status status-{{ $statusKey }}"> {{ $project->status }} </span>
+
                     </div>
 
                     <p class="project-description">
