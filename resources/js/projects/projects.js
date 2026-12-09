@@ -100,6 +100,92 @@ document.addEventListener("DOMContentLoaded", function () {
                 });
             });
 
+
+                        /* PROJECT SORTING */
+
+            const sortSelect = document.getElementById("projectSort");
+            const projectsList = document.getElementById("projectsList");
+
+            function compareText(a, b) {
+                return (a || "").localeCompare(b || "", undefined, {
+                    sensitivity: "base"
+                });
+            }
+
+            /* Projects without a date always go last. */
+            function compareDates(a, b, soonestFirst) {
+                if (!a && !b) return 0;
+                if (!a) return 1;
+                if (!b) return -1;
+                if (a === b) return 0;
+                return (a < b ? -1 : 1) * (soonestFirst ? 1 : -1);
+            }
+
+            const sorters = {
+                newest: function (a, b) {
+                    return Number(b.dataset.id) - Number(a.dataset.id);
+                },
+                oldest: function (a, b) {
+                    return Number(a.dataset.id) - Number(b.dataset.id);
+                },
+                "name-asc": function (a, b) {
+                    return compareText(a.dataset.name, b.dataset.name);
+                },
+                "name-desc": function (a, b) {
+                    return compareText(b.dataset.name, a.dataset.name);
+                },
+                "due-soonest": function (a, b) {
+                    return compareDates(a.dataset.due, b.dataset.due, true);
+                },
+                "due-latest": function (a, b) {
+                    return compareDates(a.dataset.due, b.dataset.due, false);
+                },
+                "progress-high": function (a, b) {
+                    return Number(b.dataset.progress) - Number(a.dataset.progress);
+                },
+                "progress-low": function (a, b) {
+                    return Number(a.dataset.progress) - Number(b.dataset.progress);
+                }
+            };
+
+            function sortProjects(key) {
+                const sorter = sorters[key] || sorters.newest;
+
+                projectCards
+                    .slice()
+                    .sort(sorter)
+                    .forEach(function (card) {
+                        projectsList.appendChild(card);
+                    });
+            }
+
+            if (sortSelect && projectsList) {
+                let savedSort = null;
+
+                try {
+                    savedSort = localStorage.getItem("projectSort");
+                } catch (error) {
+                    savedSort = null;
+                }
+
+                const startSort = savedSort && sorters[savedSort] ? savedSort : "newest";
+
+                sortSelect.value = startSort;
+                sortProjects(startSort);
+
+                sortSelect.addEventListener("change", function () {
+                    sortProjects(sortSelect.value);
+
+                    try {
+                        localStorage.setItem("projectSort", sortSelect.value);
+                    } catch (error) {
+                        /* sorting still works if the browser blocks storage */
+                    }
+                });
+            }
+
+
+
             /* SCROLL REVEAL ANIMATIONS */
 
             if ("IntersectionObserver" in window && !reduceMotion) {
