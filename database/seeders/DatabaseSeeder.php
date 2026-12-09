@@ -19,8 +19,7 @@ class DatabaseSeeder extends Seeder
         $accounts = [
             ['Admin',           'admin@gmail.com',    'admin123',    User::ROLE_ADMIN],
             ['Project Manager', 'manager@gmail.com',  'manager123',  User::ROLE_PROJECT_MANAGER],
-            ['Team User',       'user@gmail.com',     'user12345',   User::ROLE_USER],
-            ['Approver',        'approver@gmail.com', 'approver123', User::ROLE_APPROVER],
+            ['Kent',       'Kent@gmail.com',     'kentanagon123',   User::ROLE_USER],
         ];
 
         foreach ($accounts as [$name, $email, $password, $role]) {
@@ -29,7 +28,7 @@ class DatabaseSeeder extends Seeder
                 ['name' => $name, 'password' => $password, 'role' => $role]
             );
         }
-        $this->call(CivikaDemoSeeder::class);
+        $this->call(PanaboProjectSeeder::class);
 
     }
 }

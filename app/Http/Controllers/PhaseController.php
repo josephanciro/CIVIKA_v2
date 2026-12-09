@@ -12,8 +12,8 @@ class PhaseController extends Controller
     {
         $this->ensureCanView($project);
 
-        $phases = $project->phases()->with('tasks.user')->get();
-        $unassignedTasks = $project->tasks()->whereNull('phase_id')->with('user')->get();
+        $phases = $project->phases()->with('tasks.assignee')->get();
+        $unassignedTasks = $project->tasks()->whereNull('phase_id')->with('assignee')->get();
 
         return view('phases.index', compact('project', 'phases', 'unassignedTasks'));
     }

@@ -16,7 +16,7 @@
         </div>
         @if (isset($projectImage) && $projectImage)
             <div class="project-image-current" id="currentProjectImage">
-                <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($projectImage->path) }}" alt="Current photo for {{ isset($project) ? $project->name : 'project' }}">
+                <img src="{{ route('files.preview', $projectImage) }}" alt="Current photo for {{ isset($project) ? $project->name : 'project' }}">
                 <div><strong>Current project photo</strong><small>Choose a new image above to add another photo.</small></div>
             </div>
         @else

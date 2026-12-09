@@ -92,7 +92,7 @@ class ProjectController extends Controller
 
     private function storeProjectImage(Project $project, UploadedFile $image): void
     {
-        $path = $image->store('project-images', 'public');
+        $path = $image->store('project-images', 'local');
 
         $project->files()->create([
             'user_id' => auth()->id(),

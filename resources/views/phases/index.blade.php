@@ -92,7 +92,7 @@
                     @forelse ($phase->tasks as $task)
                         <tr>
                             <td><strong>{{ $task->name }}</strong></td>
-                            <td>{{ $task->user?->name ?? 'Unassigned' }}</td>
+                            <td>{{ $task->assignee?->name ?? 'Unassigned' }}</td>
                             <td><span class="pill">{{ $statusLabels[$task->status] ?? $task->status }}</span></td>
                             <td>{{ $task->due_date ?: '—' }}</td>
                         </tr>
@@ -161,7 +161,7 @@
                 @foreach ($unassignedTasks as $task)
                     <tr>
                         <td><strong>{{ $task->name }}</strong></td>
-                        <td>{{ $task->user?->name ?? 'Unassigned' }}</td>
+                        <td>{{ $task->assignee?->name ?? 'Unassigned' }}</td>
                         <td><span class="pill">{{ $statusLabels[$task->status] ?? $task->status }}</span></td>
                         <td>{{ $task->due_date ?: '—' }}</td>
                         <td><a href="{{ route('projects.tasks.edit', [$project, $task]) }}">Edit</a></td>

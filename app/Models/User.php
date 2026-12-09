@@ -47,7 +47,17 @@ class User extends Authenticatable
         return $this -> hasMany(Project::class);
     }
     public function tasks(){
+        return $this -> hasMany(Task::class);
+    }
+    public function assignedTasks(){
         return $this -> hasMany(Task::class, 'assigned_to');
+    }
+    /** Tasks this user owns or has been assigned. */
+    public function relatedTasks(){
+        return Task::query()->where(function ($query) {
+            $query->where('user_id', $this->id)
+                ->orWhere('assigned_to', $this->id);
+        });
     }
 
     /** Role used everywhere; an empty or old/unknown role counts as "user". */

@@ -13,7 +13,11 @@ class TaskController extends Controller
 {
     public function allTasks()
     {
-        $tasks = auth()->user()->tasks()->with(['project', 'user'])->latest()->get();
+        $user = auth()->user();
+        $tasks = $user->relatedTasks()
+            ->with(['project', 'user', 'assignee'])
+            ->latest()
+            ->get();
 
         return view('tasks.allTasks', compact('tasks'));
     }
@@ -21,7 +25,7 @@ class TaskController extends Controller
     public function index(Project $project)
     {
         $this->ensureCanView($project);
-        $tasks = $project->tasks()->with(['user', 'phase'])->latest()->get();
+        $tasks = $project->tasks()->with(['user', 'assignee', 'phase'])->latest()->get();
 
         return view('tasks.index', compact('project', 'tasks'));
     }
@@ -49,6 +53,7 @@ class TaskController extends Controller
         $this->ensureCanManage($project);
         $validated = $request->validated();
         unset($validated['project_id']);
+        $validated['user_id'] = auth()->id();
         $this->checkPhase($project, $validated);
         $validated['completed_at'] = $validated['status'] === 'completed' ? now() : null;
         $project->tasks()->create($validated);
@@ -63,6 +68,7 @@ class TaskController extends Controller
         $project = auth()->user()->visibleProjects()->findOrFail($validated['project_id']);
         $this->ensureCanManage($project);
         unset($validated['project_id']);
+        $validated['user_id'] = auth()->id();
         $this->checkPhase($project, $validated);
         $validated['completed_at'] = $validated['status'] === 'completed' ? now() : null;
         $project->tasks()->create($validated);

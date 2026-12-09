@@ -38,14 +38,15 @@
         <div class="table-wrapper">
             <table class="task-table">
 
-                    <thead><tr><th>Task</th><th>Assigned To</th><th>Phase</th><th>Status</th><th>Start Date</th><th>Due Date</th><th>Actions</th></tr></thead>
+                    <thead><tr><th>Task</th><th>Owner</th><th>Assigned To</th><th>Phase</th><th>Status</th><th>Start Date</th><th>Due Date</th><th>Actions</th></tr></thead>
 
 
                 <tbody id="taskTableBody">
                 @forelse ($tasks as $task)
                     <tr data-status="{{ $task->status }}">
                         <td><div class="task-name">{{ $task->name }}</div><span class="task-project">{{ $task->description }}</span></td>
-                        <td>{{ $task->user?->name }}</td>
+                        <td>{{ $task->user?->name ?? '—' }}</td>
+                        <td>{{ $task->assignee?->name ?? 'Unassigned' }}</td>
                         <td>{{ $task->phase?->name ?? '—' }}</td>
 
                         <td><span class="status status-progress">{{ ['planned' => 'To Do', 'pending' => 'In Progress', 'completed' => 'Completed'][$task->status] ?? $task->status }}</span></td>
@@ -63,7 +64,7 @@
                         </div></td>
                     </tr>
                 @empty
-                    <tr><td colspan="7">No tasks for this project yet.</td></tr>
+                    <tr><td colspan="8">No tasks for this project yet.</td></tr>
                 @endforelse
                 </tbody>
             </table>

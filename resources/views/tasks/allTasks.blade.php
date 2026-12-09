@@ -39,20 +39,21 @@
         </div>
         <div class="table-wrapper">
             <table class="task-table">
-                <thead><tr><th>Task</th><th>Project</th><th>Assigned To</th><th>Status</th><th>Due Date</th><th>Actions</th></tr></thead>
+                <thead><tr><th>Task</th><th>Project</th><th>Owner</th><th>Assigned To</th><th>Status</th><th>Due Date</th><th>Actions</th></tr></thead>
                 <tbody id="taskTableBody">
                 @forelse ($tasks as $task)
                     <tr data-status="{{ ['planned' => 'todo', 'pending' => 'progress', 'completed' => 'completed'][$task->status] ?? $task->status }}">
                         <td><div class="task-name">{{ $task->name }}</div><span class="task-project">{{ $task->description }}</span></td>
                         <td><a href="{{ route('projects.tasks.index', $task->project) }}">{{ $task->project?->name ?? 'Project unavailable' }}</a></td>
-                        <td>{{ $task->user?->name ?? 'Unassigned' }}</td>
+                        <td>{{ $task->user?->name ?? '—' }}</td>
+                        <td>{{ $task->assignee?->name ?? 'Unassigned' }}</td>
                         <td><span class="status status-progress">{{ ['planned' => 'To Do', 'pending' => 'In Progress', 'completed' => 'Completed'][$task->status] ?? $task->status }}</span></td>
                         <td>{{ $task->due_date ?: '—' }}</td>
                         <td><div class="action-buttons">
                             @if ($task->project)
 
-                                @if (auth()->user()->canManageProject($project))
-                                <a class="action-button" href="{{ route('projects.tasks.edit', [$project, $task]) }}" aria-label="Edit task"><i class="fa-solid fa-pen"></i></a>
+                                @if (auth()->user()->canManageProject($task->project))
+                                <a class="action-button" href="{{ route('projects.tasks.edit', [$task->project, $task]) }}" aria-label="Edit task"><i class="fa-solid fa-pen"></i></a>
                                 @endif
                                 
                             @endif
@@ -62,7 +63,7 @@
                         </div></td>
                     </tr>
                 @empty
-                    <tr><td colspan="6">No tasks are assigned to you yet.</td></tr>
+                    <tr><td colspan="7">No tasks are assigned to you yet.</td></tr>
                 @endforelse
                 </tbody>
             </table>

@@ -35,7 +35,7 @@
         </article>
         <article class="stat-card">
             <div class="stat-card-top"><span class="stat-label">YOUR TASKS</span><span class="stat-icon"><i class="fa-solid fa-list-check"></i></span></div>
-            <div class="stat-number">{{ $tasks->count() }}</div>
+            <div class="stat-number">{{ $taskCount }}</div>
             <div class="stat-small">Tasks assigned to you</div>
         </article>
     </section>
@@ -58,7 +58,7 @@
                         <div class="progress" style="width: {{ max(0, min(100, $project->completion_percentage ?? 0)) }}%;"></div>
                     </div>
                     <div class="project-bottom">
-                        <span>{{ $project->tasks()->count() }} tasks</span>
+                        <span>{{ $project->tasks_count }} tasks</span>
                         <span>Due {{ $project->due_date ?: 'Not set' }}</span>
                     </div>
                     <div class="project-actions">
@@ -85,27 +85,20 @@
                             <h2>Upcoming Tasks</h2>
                             <a href="{{ route('tasks.allTasks') }}" class="view-all">View all →</a>
                         </div>
-                        @forelse ($projects as $project)
-                        @foreach ($project->tasks as $task)
-
+                        @forelse ($tasks as $task)
                         <div class="task">
                             <div class="task-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div>
                             <div class="task-info">
                                 <div class="task-name">{{ $task->name }}</div>
-                                <div class="task-date">{{ $task->due_date ?: 'No due date' }} · {{ ucfirst($task->status) }}</div>
+                                <div class="task-date">{{ $task->project?->name ?? 'Project unavailable' }} · Owner: {{ $task->user?->name ?? '—' }} · {{ $task->due_date ?: 'No due date' }} · {{ ucfirst($task->status) }}</div>
                             </div>
                         </div>
-                        
-                        @endforeach
                         @empty
-                        <p>No tasks for this project yet.</p>
+                        <p>No tasks are assigned to you yet.</p>
                         @endforelse
 
                 
                 </div>
-                <a class="shortcut-link" href="{{ route('projects.index') }}"><span class="shortcut-icon"><i class="fa-solid fa-folder"></i></span><span><strong>All Projects</strong><small>Review your projects</small></span><i class="fa-solid fa-chevron-right"></i></a>
-                <a class="shortcut-link" href="{{ route('tasks.allTasks') }}"><span class="shortcut-icon"><i class="fa-solid fa-list-check"></i></span><span><strong>All Tasks</strong><small>Review your assigned tasks</small></span><i class="fa-solid fa-chevron-right"></i></a>
-                <a class="shortcut-link" href="{{ route('reports.index') }}"><span class="shortcut-icon"><i class="fa-solid fa-chart-column"></i></span><span><strong>Reports</strong><small>View project summaries</small></span><i class="fa-solid fa-chevron-right"></i></a>
             </div>
         </div>
     </section>

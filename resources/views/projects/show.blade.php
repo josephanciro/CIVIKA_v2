@@ -31,7 +31,7 @@
 
             @if ($projectImage)
                 <figure class="project-cover-image">
-                    <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($projectImage->path) }}" alt="Project photo for {{ $project->name }}">
+                    <img src="{{ route('files.preview', $projectImage) }}" alt="Project photo for {{ $project->name }}">
                 </figure>
             @endif
 
@@ -127,7 +127,7 @@
                         <div
                             class="progress-bar"
                             role="progressbar"
-                            aria-valuenow="72"
+                            aria-valuenow="{{ $project->completion_percentage ?? 0 }}"
                             aria-valuemin="0"
                             aria-valuemax="100"
                             aria-label="Overall project progress"
