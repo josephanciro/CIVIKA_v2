@@ -29,6 +29,12 @@
                 </span>
             </div>
 
+            @if ($projectImage)
+                <figure class="project-cover-image">
+                    <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($projectImage->path) }}" alt="Project photo for {{ $project->name }}">
+                </figure>
+            @endif
+
             {{-- Project details grid --}}
             <div class="details-grid">
 
@@ -243,3 +249,5 @@
         @include('components.not_logged_in')
     @endauth
 @endsection
+
+

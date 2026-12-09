@@ -5,16 +5,18 @@
 @push('styles')
     @vite(['resources/css/projects/pro-create.css'])
     @vite(['resources/css/map/map.css'])
+    @vite(['resources/css/forms/entity-forms.css'])
 @endpush
 
 @push('scripts')
     @vite(['resources/js/projects/pro-create.js'])
     @vite(['resources/js/projects/project-location.js'])
+    @vite(['resources/js/projects/project-image.js'])
 @endpush
 
 @section('content')
     @auth
-        <div class="create-page">
+        <div class="create-page entity-form-page">
             <div class="create-header">
                 <div>
                     <div class="section-label">PROJECT MANAGEMENT</div>
@@ -38,7 +40,7 @@
                     </div>
                 @endif
 
-                <form action="{{ route('projects.store') }}" method="POST" id="createProjectForm">
+                <form action="{{ route('projects.store') }}" method="POST" id="createProjectForm" enctype="multipart/form-data">
                     @csrf
 
                     <section class="form-section">
@@ -122,63 +124,8 @@
                         </div>
                     </section>
 
-                    <section class="form-section" style="border: none; margin-bottom: 10px; padding-bottom: 15px;">
-                        <div class="form-section-heading">
-                            <div class="section-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div>
-                            <div>
-                                <h2>Project Location</h2>
-                                <p>Specify where the project will take place.</p>
-                            </div>
-                        </div>
-                        <div class="form-grid">
-                            <div class="form-group full">
-                                <label for="location">Location <span>*</span></label>
-                                <div class="input-with-icon">
-                                    <i class="fa-solid fa-map-pin" aria-hidden="true"></i>
-                                    <input type="text" id="location" name="location" value="{{ old('location') }}" placeholder="Enter project location" required maxlength="255">
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                    <div class="form-section">
-                        <div class="form-group full display:">
-                            <label for="coordinates">Coordinates <span>*</span></label>
-                            <div class="input-with-icon" style="margin-bottom: 0.5rem;">
-                                <input 
-                                type="number" 
-                                id="latitude" 
-                                name="latitude" 
-                                value="{{ old('latitude') }}" 
-                                placeholder="Enter Latitude" 
-                                step="any"
-                                required >
-                            </div>
-                            <div class="input-with-icon">
-                                <input 
-                                type="number" 
-                                id="longitude" 
-                                name="longitude" 
-                                value="{{ old('longitude') }}" 
-                                placeholder="Enter Longitude" 
-                                step="any"
-                                required >
-                            </div>
-                        </div>
-                    </div>
-
-                    
-                    <section class="map-display-panel">
-                        <div class="map-display-heading">
-                            <div>
-                                <h2>Map</h2><p class="map-subtitle">Click location</p>
-                            </div>
-                        </div>
-
-                        <! -- Map Display -->
-                        <div id="map" aria-label="Interactive map of project locations"></div>
-                        <p class="map-footnote"><i class="fa-solid fa-circle-info"></i> Projects added here are kept in this browser session only and are not saved to the database.</p>
-
-                    </section>
+                    @include('projects.partials.image-upload')
+                    @include('projects.partials.location-picker')
 
                     <div id="createProjectFeedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
 
@@ -201,3 +148,4 @@
         @include('components.not_logged_in')
     @endauth
 @endsection
+

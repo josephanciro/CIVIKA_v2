@@ -22,8 +22,16 @@
                 <article class="map-summary-card"><p>Road Projects</p><strong id="roadProjects">0</strong></article>
                 <article class="map-summary-card"><p>Other Projects</p><strong id="otherProjects">0</strong></article>
             </div>
-            <div id="map" aria-label="Interactive map of project locations"></div>
-            <p class="map-footnote"><i class="fa-solid fa-circle-info"></i> Projects added here are kept in this browser session only and are not saved to the database.</p>
+            <div class="map-canvas">
+                <div id="map" aria-label="Interactive map of project locations"></div>
+                <div class="map-empty-state" id="mapEmptyState" role="status" aria-live="polite" hidden>
+                    <div class="map-empty-icon" aria-hidden="true"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <strong id="mapEmptyTitle"></strong>
+                    <p id="mapEmptyMessage"></p>
+                    <a id="mapEmptyLink" href="{{ route('projects.index') }}">View projects</a>
+                </div>
+            </div>
+            <p class="map-footnote"><i class="fa-solid fa-circle-info"></i> Only projects with saved coordinates appear as markers.</p>
         </section>
 </main>
 @endsection

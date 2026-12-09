@@ -14,11 +14,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Convert the JSON string into a JavaScript array of project objects.
     const projects = JSON.parse(container.dataset.projects || '[]');
-    const firstProject = projects[0];
-
-
-    // Create the map and set its initial center and zoom level.
-    const map = L.map(mapElement).setView([firstProject.latitude, firstProject.longitude], 18);
+    // Start over Davao City so the map also works when no projects have coordinates yet.
+    const map = L.map(mapElement).setView([7.1907, 125.4553], 12);
+    const emptyState = document.getElementById('mapEmptyState');
+    const emptyTitle = document.getElementById('mapEmptyTitle');
+    const emptyMessage = document.getElementById('mapEmptyMessage');
+    const emptyLink = document.getElementById('mapEmptyLink');
 
     // Load the map tiles from OpenStreetMap.
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -174,6 +175,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Display all valid project markers and populate the project list on startup.
     renderProjects();
+
+    const markers = projects.map(project => project.marker).filter(Boolean);
+
+    if (emptyState && markers.length === 0) {
+        emptyState.hidden = false;
+
+        if (projects.length === 0) {
+            emptyTitle.textContent = 'No projects yet';
+            emptyMessage.textContent = 'Add a project to see its location on the map.';
+            emptyLink.textContent = 'View projects';
+        } else {
+            emptyTitle.textContent = 'No project locations yet';
+            emptyMessage.textContent = 'Add coordinates to a project to show it on the map.';
+            emptyLink.textContent = 'View projects';
+        }
+    }
+
+    // Frame all saved project locations when markers are available.
+    if (markers.length > 0) {
+        map.fitBounds(L.featureGroup(markers).getBounds().pad(0.15));
+    }
 
     // Recalculate the map dimensions when the browser window is resized.
     window.addEventListener('resize', () => {

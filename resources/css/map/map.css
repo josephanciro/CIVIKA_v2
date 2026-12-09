@@ -362,3 +362,230 @@
         height:440px;
     }
 }
+
+/* Keep the map and its summary visible together on initial desktop view. */
+.map-main {
+    padding: 18px 30px 14px;
+}
+
+.map-main .topbar {
+    margin-bottom: 14px;
+}
+
+.map-page {
+    padding: 0 0 12px;
+}
+
+.map-page-heading {
+    margin-bottom: 12px;
+}
+
+.map-page-heading h1 {
+    font-size: 24px;
+}
+
+.map-page-heading p:last-child {
+    margin-top: 4px;
+}
+
+.map-display-panel {
+    padding: 16px;
+}
+
+.map-display-heading {
+    margin-bottom: 11px;
+}
+
+.map-summary-grid {
+    margin-bottom: 11px;
+}
+
+.map-summary-card {
+    padding: 10px 13px;
+}
+
+.map-summary-card strong {
+    margin-top: 4px;
+    font-size: 22px;
+}
+
+.map-canvas {
+    position: relative;
+}
+
+#map {
+    height: clamp(300px, calc(100vh - 420px), 520px);
+    min-height: 300px;
+}
+
+.map-empty-state {
+    position: absolute;
+    z-index: 500;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 9px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgb(255 255 255 / 91%);
+    text-align: center;
+}
+
+.map-empty-state[hidden] {
+    display: none;
+}
+
+.map-empty-icon {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--light-green);
+    color: var(--primary);
+    font-size: 19px;
+}
+
+.map-empty-state strong {
+    color: var(--primary);
+    font-size: 17px;
+}
+
+.map-empty-state p {
+    max-width: 340px;
+    color: var(--secondary);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.map-empty-state a {
+    display: inline-flex;
+    min-height: 37px;
+    align-items: center;
+    padding: 0 14px;
+    border-radius: 7px;
+    background: var(--primary);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.map-empty-state a:hover {
+    background: var(--primary-hover);
+}
+
+@media (max-width: 900px) {
+    .map-main {
+        padding: 18px 20px 24px;
+    }
+
+    #map {
+        height: clamp(320px, calc(100vh - 390px), 500px);
+    }
+}
+
+@media (max-width: 550px) {
+    .map-main {
+        padding: 12px 12px 20px;
+    }
+
+    .map-main .topbar {
+        margin-bottom: 14px;
+    }
+
+    .map-display-panel {
+        padding: 12px;
+    }
+
+    .map-summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .map-summary-card {
+        padding: 9px 7px;
+    }
+
+    .map-summary-card p {
+        font-size: 9px;
+    }
+
+    .map-summary-card strong {
+        font-size: 18px;
+    }
+
+    #map {
+        height: clamp(280px, 52vh, 420px);
+        min-height: 280px;
+    }
+}
+
+/* Simple controls and feedback for choosing a project location. */
+.project-location-picker .location-picker-heading {
+    margin-bottom: 10px;
+}
+
+.location-picker-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.location-picker-toolbar p {
+    min-height: 20px;
+    color: var(--secondary, #71817e);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.location-picker-toolbar p.is-error {
+    color: #a33d32;
+}
+
+.location-picker-button {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 12px;
+    border: 1px solid var(--border, #e0e1da);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--primary, #123f3a);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.location-picker-button:hover {
+    background: var(--light-green, #eef3dc);
+}
+
+.project-location-picker #map {
+    cursor: crosshair;
+}
+
+@media (max-width: 550px) {
+    .location-picker-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .location-picker-button {
+        align-self: flex-start;
+    }
+}
+
+.location-popup strong { display: block; color: var(--primary, #123f3a); font-size: 13px; }
+.location-popup p { max-width: 260px; margin-top: 5px; color: #667873; font-size: 11px; line-height: 1.45; }
+.location-picker-tip { display: inline-flex; align-items: center; gap: 7px; color: #61736e; font-size: 11px; }
+
+.location-popup-details { max-width: 250px; margin-top: 5px; color: #61736e; font-size: 11px; line-height: 1.4; }
+.location-lookup-status { min-height: 20px; }

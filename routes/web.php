@@ -26,6 +26,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/settings/password', [SettingsController::class, 'updatePassword'])->name('settings.password');
     Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar.index');
     Route::get('/map', [MapController::class, 'index'])->name('map.index');
+    Route::get('/projects/location/reverse-geocode', [MapController::class, 'reverseGeocode'])->name('projects.location.reverse-geocode');
 
     Route::get('/teams', [TeamController::class, 'index'])->name('teams.index');
         Route::patch('/teams/{user}/role', [TeamController::class, 'updateRole'])->middleware('role:admin')->name('teams.role');    

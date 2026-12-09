@@ -297,3 +297,20 @@ a {
                 transition-duration: 0.01ms !important;
             }
         }
+
+.project-cover-image {
+    max-width: 1180px;
+    margin: 0 auto 22px;
+    overflow: hidden;
+    border: 1px solid var(--border, #e0e1da);
+    border-radius: 14px;
+    background: #e8eee6;
+    box-shadow: 0 10px 26px rgb(18 63 58 / 8%);
+}
+
+.project-cover-image img {
+    display: block;
+    width: 100%;
+    max-height: 410px;
+    object-fit: cover;
+}

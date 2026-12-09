@@ -33,8 +33,11 @@ class ProjectRequest extends FormRequest
             'due_date' => ['required', 'date', 'after_or_equal:start_date'],
             'approved_budget' => ['nullable', 'sometimes', 'numeric', 'min:0'],
             'completion_percentage' => ['sometimes', 'integer', 'min:0', 'max:100'],
-            'latitude' => ['required', 'numeric'],
-            'longitude' => ['required', 'numeric'],
+            'longitude' => ['required', 'numeric', 'between:-180,180'],
+            'latitude' => ['required', 'numeric', 'between:-90,90'],
+            'project_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ];
     }
 }
+
+

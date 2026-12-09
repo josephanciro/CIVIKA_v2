@@ -29,5 +29,7 @@ class DatabaseSeeder extends Seeder
                 ['name' => $name, 'password' => $password, 'role' => $role]
             );
         }
+        $this->call(CivikaDemoSeeder::class);
+
     }
 }
