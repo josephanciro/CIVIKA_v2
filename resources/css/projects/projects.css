@@ -463,3 +463,52 @@
                 transform: none;
             }
         }
+
+
+
+
+/* PROJECT SORT */
+
+.project-sort {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.project-sort select {
+    padding: 9px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    color: var(--primary);
+    background: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.project-sort select:focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 2px;
+}
+
+
+
+
+
+/* FILTER BUTTONS AND EXTRA STATUS COLORS */
+
+.project-filters {
+    flex-wrap: wrap;
+}
+
+.status-hold {
+    color: #9a3412;
+    background: #ffedd5;
+}
+
+.status-cancelled {
+    color: #991b1b;
+    background: #fee2e2;
+}
